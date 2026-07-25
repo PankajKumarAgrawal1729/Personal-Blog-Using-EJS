@@ -1,0 +1,19 @@
+<section class="panel">
+    <div class="panel-title-wrap">
+        <h1 class="panel-title">Add New Article</h1>
+        <a class="btn btn-ghost" href="/admin">Back to Dashboard</a>
+    </div>
+
+    <form action="/publish" method="POST" class="form-grid">
+        <label class="form-label" for="blogTitle">Title</label>
+        <input class="form-input" type="text" name="blogTitle" id="blogTitle" value="" required>
+
+        <label class="form-label" for="publishedDate">Published Date</label>
+        <input class="form-input" id="publishedDate" name="publishedDate" value="<%= publishedDate %>" readonly>
+
+        <label class="form-label" for="blogData">Content</label>
+        <textarea class="form-textarea" name="blogData" id="blogData" required></textarea>
+
+        <button type="submit" class="btn btn-primary">Publish Article</button>
+    </form>
+</section>

@@ -1,0 +1,43 @@
+<section class="panel hero-panel">
+    <div class="hero-head">
+        <p class="kicker">Admin Dashboard</p>
+        <form action="/admin/logout" method="POST">
+            <button type="submit" class="btn btn-danger">Logout</button>
+        </form>
+    </div>
+    <h1 class="hero-title">Manage Articles</h1>
+    <p class="hero-subtitle">Publish, update, and remove blog posts from one place.</p>
+    <div class="hero-actions">
+        <a href="/new" class="btn btn-primary">+ Add New Article</a>
+        <a href="/home" class="btn btn-ghost">View Public Site</a>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-title-wrap">
+        <h2 class="panel-title">All Articles</h2>
+    </div>
+
+    <% if (blogsData.length !== 0) { %>
+        <div class="admin-list">
+            <% blogsData.forEach(function(blog) { %>
+                <article class="admin-item">
+                    <div class="admin-item-main">
+                        <h3><%= blog.title %></h3>
+                        <p class="meta"><%= blog.publishedDate %></p>
+                    </div>
+                    <div class="admin-item-actions">
+                        <a href="/article/<%= blog.id %>" class="btn btn-ghost">Read</a>
+                        <a href="/edit/<%= blog.id %>" class="btn btn-primary">Edit</a>
+                        <a href="/delete/<%= blog.id %>" class="btn btn-danger">Delete</a>
+                    </div>
+                </article>
+            <% }); %>
+        </div>
+    <% } else { %>
+        <div class="empty-state">
+            <h3>No articles yet</h3>
+            <p>Create your first post with the add button above.</p>
+        </div>
+    <% } %>
+</section>

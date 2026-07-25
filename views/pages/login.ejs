@@ -1,0 +1,15 @@
+<section class="panel auth-panel">
+    <p class="kicker">Restricted Access</p>
+    <h1 class="hero-title">Admin Sign In</h1>
+    <p class="hero-subtitle">Enter credentials to manage blog content.</p>
+
+    <form action="/admin/login-auth" method="POST" class="form-grid">
+        <label class="form-label" for="username">Username</label>
+        <input class="form-input" type="text" name="username" id="username" required>
+
+        <label class="form-label" for="password">Password</label>
+        <input class="form-input" type="password" name="password" id="password" required>
+
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+</section>

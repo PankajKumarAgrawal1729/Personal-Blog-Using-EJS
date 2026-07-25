@@ -1,0 +1,31 @@
+<section class="panel hero-panel">
+    <div class="hero-head">
+        <p class="kicker">Welcome</p>
+        <a class="btn btn-ghost" href="/admin">Admin</a>
+    </div>
+    <h1 class="hero-title">Personal Blog</h1>
+    <p class="hero-subtitle">Stories, notes, and ideas in one clean reading space.</p>
+</section>
+
+<section class="panel">
+    <div class="panel-title-wrap">
+        <h2 class="panel-title">Latest Articles</h2>
+    </div>
+
+    <% if (blogsData.length !== 0) { %>
+        <div class="blog-grid">
+            <% blogsData.forEach(function(blog) { %>
+                <a class="blog-card" href="/article/<%= blog.id %>">
+                    <h3><%= blog.title %></h3>
+                    <p class="meta"><%= blog.publishedDate %></p>
+                    <span class="read-more">Read article</span>
+                </a>
+            <% }); %>
+        </div>
+    <% } else { %>
+        <div class="empty-state">
+            <h3>No article published yet</h3>
+            <p>Come back soon. New writing will appear here.</p>
+        </div>
+    <% } %>
+</section>
